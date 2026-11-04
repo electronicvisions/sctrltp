@@ -1335,8 +1335,9 @@ __s8 SCTP_CoreDown (void /* as long there is only one single core pointer */)
 
 	ret = shm_unlink(my_admin->NAME);
 	// ECM (2025-10-31): We don't munmap if shm file deletion failed.
-	if (!ret) {
-		SCTRL_LOG_WARN ("%s: shm_unlink failed; not calling munmap.\n", __FUNCTION__);
+	if (ret < 0) {
+		SCTRL_LOG_INFO ("%s: shm_unlink failed; not calling munmap: %s\n",
+				__FUNCTION__, strerror(errno));
 	} else {
 		munmap(my_admin->inter, sizeof(struct sctp_interface<P>));
 	}
