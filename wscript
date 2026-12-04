@@ -73,8 +73,7 @@ def configure(conf):
     conf.check_cxx(lib='m', uselib_store='M', mandatory=1)
     conf.check_cxx(lib='pthread', uselib_store='PTHREAD', mandatory=1)
 
-    conf.check_boost(lib='system', uselib_store='BOOST4SCTRLTPARQSTREAM')
-    conf.check_boost(lib='system program_options', uselib_store='BOOST4SCTRLTPTESTS')
+    conf.check_boost(lib='program_options', uselib_store='BOOST4SCTRLTPTESTS')
 
     if getattr(conf.options, 'with_sctrltp_python_bindings', True):
         conf.recurse('pysctrltp')
@@ -98,7 +97,7 @@ def build(bld):
     bld.objects (
         target          = 'arqstream_obj',
         source          = 'src/ARQStream.cpp',
-        use             = ['sctrltp_inc', 'sctrl_inc', 'hostarq', 'sctrl', 'BOOST4SCTRLTPARQSTREAM'],
+        use             = ['sctrltp_inc', 'sctrl_inc', 'hostarq', 'sctrl'],
         cxxflags        = '-fPIC',
     )
 
